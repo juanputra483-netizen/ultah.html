@@ -1,0 +1,351 @@
+<!doctype html>
+
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ucapan Ulang Tahun — Untuk Pacar</title>
+  <style>
+    :root{--bg:#0f172a;--card:#0b1220;--accent:#ff6b81;--accent2:#ffd166;--muted:#9aa4bf}
+    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial}
+    body{background:radial-gradient(1200px 600px at 10% 10%, rgba(255,107,129,0.08), transparent), radial-gradient(900px 500px at 90% 90%, rgba(255,209,102,0.05), transparent), var(--bg);color:#e6eef8;display:flex;align-items:center;justify-content:center;padding:24px}.card{width:100%;max-width:940px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:20px;box-shadow:0 10px 30px rgba(2,6,23,0.6);overflow:hidden;position:relative;padding:28px}
+
+.stage{display:grid;grid-template-columns:420px 1fr;gap:20px;align-items:center}
+
+/* Left: visual panel */
+.visual{position:relative;height:420px;border-radius:14px;background:linear-gradient(180deg, rgba(255,107,129,0.08), rgba(255,209,102,0.03));overflow:hidden;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+.visual h1{font-size:28px;margin:8px 0 0 0}
+.visual .message{font-size:18px;color:var(--muted);margin-top:8px;line-height:1.3}
+
+/* Hearts */
+.heart{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(1);pointer-events:none}
+.heart svg{width:120px;height:120px;filter:drop-shadow(0 8px 20px rgba(0,0,0,0.5))}
+
+/* Floating small hearts */
+.float-heart{position:absolute;width:36px;height:36px;will-change:transform,opacity;opacity:0;}
+
+/* Buttons */
+.controls{display:flex;gap:10px}
+.btn{background:linear-gradient(90deg,var(--accent),#ff8fa0);border:none;padding:10px 14px;border-radius:12px;color:#071028;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(255,107,129,0.15)}
+.btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);box-shadow:none}
+
+/* Right: form and extras */
+.meta{padding:18px}
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+input[type=text], textarea{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;font-size:15px}
+textarea{resize:vertical;min-height:120px}
+
+.preview{margin-top:12px;padding:12px;border-radius:12px;background:rgba(255,255,255,0.01);border:1px dashed rgba(255,255,255,0.02)}
+.preview .big{font-size:22px;font-weight:700}
+.preview .small{color:var(--muted);margin-top:6px}
+
+/* Confetti canvas covers visual */
+#confetti{position:absolute;inset:0;pointer-events:none}
+
+/* Typing animation */
+.typing{display:inline-block;white-space:pre-wrap;overflow:hidden;border-right:2px solid rgba(255,255,255,0.08);animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{border-color:transparent}}
+
+/* small floating balloons */
+.balloon{position:absolute;bottom:-80px;width:48px;height:64px;border-radius:24px;opacity:0.95;display:flex;align-items:center;justify-content:center;font-size:22px}
+
+/* responsive */
+@media (max-width:880px){.stage{grid-template-columns:1fr;}.visual{height:360px}}
+
+  </style>
+</head>
+<body>
+  <div class="card" role="main">
+    <div class="stage">
+      <div class="visual" id="visual">
+        <canvas id="confetti"></canvas><div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:62px;height:62px;border-radius:14px;background:linear-gradient(180deg,var(--accent),#ff8fa0);display:flex;align-items:center;justify-content:center;font-size:28px">💖</div>
+        <div>
+          <h1 id="title">Selamat Ulang Tahun, <span id="Nisaaa">Sayang</span>!</h1>
+          <div class="message" id="subtitle">Semoga hari ini penuh tawa, cinta, dan kejutan manis.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Heart SVG center -->
+    <div class="heart" aria-hidden>
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 20s-7-4.35-9.5-7.1C-0.5 8.6 4.2 4 7.5 6.4 9.6 8 12 10 12 10s2.4-2 4.5-3.6C19.8 4 24.5 8.6 21.5 12.9 19 15.65 12 20 12 20z" fill="url(#g1)"/>
+        <defs>
+          <linearGradient id="g1" x1="0" x2="1">
+            <stop offset="0" stop-color="#ff9aa2"/>
+            <stop offset="1" stop-color="#ff6b81"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- floating balloons (decorative) -->
+    <div id="balloons"></div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="btn" id="playBtn">Putar Musik</button>
+        <button class="btn secondary" id="surpriseBtn">Kirim Kejutan</button>
+      </div>
+      <div style="font-size:13px;color:var(--muted)">Klik & ketuk area visual untuk hati kecil 💕</div>
+    </div>
+  </div>
+
+  <div class="meta">
+    <label for="Khairunnisa"
+    <input id="name" type="text" placeholder="Isi nama pacar kamu" value="Sayang" />
+
+    <label for="message" style="margin-top:12px">Pesan (opsional)</label>
+    <textarea id="message">Semoga hari ini lengkap dengan kebahagiaan dan pelukan hangat! Aku sayang kamu.</textarea>
+
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn" id="updateBtn">Perbarui Pratinjau</button>
+      <button class="btn secondary" id="downloadBtn">Unduh sebagai gambar</button>
+    </div>
+
+    <div class="preview" aria-live="polite">
+      <div class="big" id="previewTitle">Selamat Ulang Tahun, Sayang!</div>
+      <div class="small" id="previewMsg">Semoga hari ini penuh tawa, cinta, dan kejutan manis.</div>
+    </div>
+</div>
+
+  </div>  <script>
+    /* ========= Helpers & DOM ========= */
+    const nameInput = document.getElementById('name');
+    const messageInput = document.getElementById('message');
+    const namePreview = document.getElementById('namePreview');
+    const subtitle = document.getElementById('subtitle');
+    const previewTitle = document.getElementById('previewTitle');
+    const previewMsg = document.getElementById('previewMsg');
+    const visual = document.getElementById('visual');
+    const confettiCanvas = document.getElementById('confetti');
+    const balloonsEl = document.getElementById('balloons');
+
+    /* ========= Update preview ========= */
+    function updatePreview(){
+      const n = nameInput.value.trim() || 'Sayang';
+      const m = messageInput.value.trim() || 'Semoga hari ini penuh tawa, cinta, dan kejutan manis.';
+      namePreview.textContent = n;
+      subtitle.textContent = m;
+      previewTitle.textContent = `Selamat Ulang Tahun, ${n}!`;
+      previewMsg.textContent = m;
+    }
+    document.getElementById('updateBtn').addEventListener('click', updatePreview);
+
+    /* update live on input for nicer UX */
+    nameInput.addEventListener('input', updatePreview);
+    messageInput.addEventListener('input', updatePreview);
+
+    /* ========= Confetti (simple particle system) ========= */
+    confettiCanvas.width = visual.clientWidth;
+    confettiCanvas.height = visual.clientHeight;
+    const ctx = confettiCanvas.getContext('2d');
+
+    let particles = [];
+    function spawnConfetti(xFraction, intensity=25){
+      const w = confettiCanvas.width;
+      const h = confettiCanvas.height;
+      const x = (xFraction !== undefined) ? (xFraction * w) : (w/2);
+      for(let i=0;i<intensity;i++){
+        particles.push({
+          x: x + (Math.random()-0.5)*80,
+          y: h*0.2 + (Math.random()-0.5)*60,
+          vx: (Math.random()-0.5)*6,
+          vy: Math.random()*-6 - 2,
+          size: Math.random()*8 + 6,
+          rot: Math.random()*360,
+          vr: (Math.random()-0.5)*8,
+          color: ["#ff6b81","#ffd166","#8bd3ff","#b39cff"][Math.floor(Math.random()*4)]
+        });
+      }
+    }
+
+    function updateParticles(){
+      ctx.clearRect(0,0,confettiCanvas.width,confettiCanvas.height);
+      for(let i=particles.length-1;i>=0;i--){
+        const p = particles[i];
+        p.vy += 0.28; // gravity
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vr;
+        ctx.save();
+        ctx.translate(p.x,p.y);
+        ctx.rotate(p.rot * Math.PI/180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size*0.6);
+        ctx.restore();
+        if(p.y > confettiCanvas.height + 40) particles.splice(i,1);
+      }
+      requestAnimationFrame(updateParticles);
+    }
+    updateParticles();
+
+    /* ========= Click visual to spawn hearts ========= */
+    function spawnHeart(clientX, clientY){
+      const rect = visual.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      const el = document.createElement('div');
+      el.className = 'float-heart';
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+      el.innerHTML = '💗';
+      visual.appendChild(el);
+      const dx = (Math.random()-0.5)*120;
+      const dy = - (60 + Math.random()*140);
+      el.animate([
+        {transform:`translate(0,0) scale(0.9)`,opacity:1},
+        {transform:`translate(${dx}px, ${dy}px) scale(1.3)`,opacity:0}
+      ],{duration:1600 + Math.random()*400, easing:'cubic-bezier(.18,.9,.32,1)'});
+      setTimeout(()=>el.remove(),2200);
+
+      // small confetti burst near click
+      const relativeX = x / confettiCanvas.width;
+      spawnConfetti(relativeX, 18);
+    }
+
+    visual.addEventListener('click', (e)=>{
+      spawnHeart(e.clientX, e.clientY);
+    });
+
+    /* ========= Balloons generator ========= */
+    function createBalloon(xPercent, color, emoji){
+      const b = document.createElement('div');
+      b.className = 'balloon';
+      b.style.left = xPercent + '%';
+      b.style.background = 'linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)), ' + color;
+      b.textContent = emoji || '🎈';
+      balloonsEl.appendChild(b);
+      const duration = 7000 + Math.random()*6000;
+      b.animate([
+        {transform:'translateY(0)', opacity:0.95},
+        {transform:'translateY(-520px)', opacity:1}
+      ],{duration, easing:'cubic-bezier(.2,.9,.2,1)'});
+      setTimeout(()=>b.remove(), duration+200);
+    }
+
+    // add a few balloons on load
+    ['#ff9aa2','#ffd166','#8bd3ff','#b39cff'].forEach((c,i)=>createBalloon(8 + i*22, c, ['💖','🎁','🌸','🌟'][i]));
+    setInterval(()=>createBalloon(6 + Math.random()*88, ['#ff9aa2','#ffd166','#8bd3ff','#b39cff'][Math.floor(Math.random()*4)], ['💖','🎁','🌸','🌟'][Math.floor(Math.random()*4)]), 4200);
+
+    /* ========= Responsive canvas on resize ========= */
+    function resizeCanvas(){
+      confettiCanvas.width = visual.clientWidth;
+      confettiCanvas.height = visual.clientHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    /* ========= Surprise button: big celebration ========= */
+    document.getElementById('surpriseBtn').addEventListener('click', ()=>{
+      for(let i=0;i<8;i++) spawnConfetti(Math.random(), 36);
+      // large heart animation
+      const heart = document.querySelector('.heart');
+      heart.animate([
+        {transform:'translate(-50%,-50%) scale(0.6)', opacity:0},
+        {transform:'translate(-50%,-50%) scale(1.12)', opacity:1},
+        {transform:'translate(-50%,-50%) scale(0.98)', opacity:1},
+      ],{duration:900, easing:'cubic-bezier(.2,.9,.2,1)'});
+    });
+
+    /* ========= Download as image ========= */
+    document.getElementById('downloadBtn').addEventListener('click', async ()=>{
+      // use HTMLCanvasElement to draw visual area to an image
+      const rect = visual.getBoundingClientRect();
+      const tmp = document.createElement('canvas');
+      tmp.width = rect.width * devicePixelRatio;
+      tmp.height = rect.height * devicePixelRatio;
+      const tctx = tmp.getContext('2d');
+      tctx.scale(devicePixelRatio, devicePixelRatio);
+
+      // draw simple background
+      tctx.fillStyle = getComputedStyle(document.body).background;
+      tctx.fillRect(0,0,rect.width,rect.height);
+
+      // copy the visual element by drawing text and shapes (approximation)
+      tctx.fillStyle = '#ff6b81';
+      tctx.font = '700 28px Inter, system-ui';
+      tctx.fillText(previewTitle.textContent, 20, 46);
+      tctx.font = '400 15px Inter, system-ui';
+      tctx.fillStyle = '#dfe9ff';
+      wrapText(tctx, previewMsg.textContent, 20, 76, rect.width - 40, 20);
+
+      // convert to blob
+      tmp.toBlob((blob)=>{
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `ucapan_ulang_tahun_${(nameInput.value||'sayang').replace(/\s+/g,'_')}.png`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+    });
+
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight){
+      const words = text.split(' ');
+      let line = '';
+      for(let n = 0; n < words.length; n++){
+        const testLine = line + words[n] + ' ';
+        const metrics = ctx.measureText(testLine);
+        if(metrics.width > maxWidth && n > 0){
+          ctx.fillText(line, x, y);
+          line = words[n] + ' ';
+          y += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line, x, y);
+    }
+
+    /* ========= Simple WebAudio melody when Play Music clicked ========= */
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx, masterGain;
+    function initAudio(){
+      if(audioCtx) return;
+      audioCtx = new AudioCtx();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0.12;
+      masterGain.connect(audioCtx.destination);
+    }
+
+    function playMelody(){
+      initAudio();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.connect(gain);
+      gain.connect(masterGain);
+      osc.start();
+      const notes = [523.25, 659.25, 783.99, 659.25, 523.25]; // C5, E5, G5, E5, C5
+      let t = 0;
+      notes.forEach((f,i)=>{
+        osc.frequency.setValueAtTime(f, now + t);
+        gain.gain.setValueAtTime(0.001, now + t);
+        gain.gain.exponentialRampToValueAtTime(0.9, now + t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + t + 0.34);
+        t += 0.36;
+      });
+      osc.stop(now + t + 0.02);
+    }
+
+    document.getElementById('playBtn').addEventListener('click', ()=>{
+      try{ playMelody(); }
+      catch(e){ console.warn(e); }
+    });
+
+    // initial preview
+    updatePreview();
+
+    // small auto surprise on load
+    setTimeout(()=>{
+      spawnConfetti(0.45, 22);
+      spawnConfetti(0.62, 22);
+    }, 600);
+  </script></body>
+</html>
